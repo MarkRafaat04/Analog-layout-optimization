@@ -82,3 +82,5 @@ The launcher runs Optuna through Windows Python and invokes the evaluation pipel
 ## Current Status
 
 The automated Windows–WSL workflow has been integrated and successfully tested. Further experiments are needed to establish the effect of routing-path width on extracted parasitics and propagation delay.
+
+<img width="1536" height="1024" alt="Analog Layout Optimization Flow" src="https://github.com/user-attachments/assets/5494acb6-c43e-40cf-848e-203850b1c85e" />
