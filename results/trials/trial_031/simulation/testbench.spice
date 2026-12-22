@@ -1,0 +1,48 @@
+
+* Automatically generated comparator testbench
+* Generated for one optimization trial.
+
+.param mc_mm_switch=0
+
+.include "/usr/local/share/pdk/sky130A/libs.tech/ngspice/corners/tt.spice"
+.include "/mnt/d/Si Vision Project/comparator task/comparator_optimization/results/trials/trial_031/extraction/comparator.spice"
+
+V_SUPPLY vdd 0 DC 5.0
+V_INP inp 0 PWL(0 2.75 40n 2.75 41n 2.25 100n 2.25 101n 2.75 160n 2.75)
+V_INM inm 0 PWL(0 2.25 40n 2.25 41n 2.75 100n 2.75 101n 2.25 160n 2.25)
+V_BPP vbp 0 DC 4.0
+V_BNN vbn 0 DC 1.0
+
+* Comparator extracted subcircuit pin order:
+* VOUT VINM VINP VBP VBN VSS VDD
+XCOMP out inm inp vbp vbn 0 vdd comparator
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+
+tran 100p 160n
+
+* Input transition reference times.
+meas tran t_in_rise WHEN v(inp)=2.5 RISE=1
+meas tran t_in_fall WHEN v(inp)=2.5 FALL=1
+
+* Output transition times.
+meas tran t_out_rise WHEN v(out)=2.5 RISE=1
+meas tran t_out_fall WHEN v(out)=2.5 FALL=1
+
+* Propagation delays, paired with the corresponding input edges.
+meas tran tPLH TRIG v(inp) VAL=2.5 RISE=1 TARG v(out) VAL=2.5 RISE=1
+meas tran tPHL TRIG v(inp) VAL=2.5 FALL=1 TARG v(out) VAL=2.5 FALL=1
+
+meas tran vout_min MIN v(out)
+meas tran vout_max MAX v(out)
+
+wrdata "comparator_transient.dat" v(inp) v(inm) v(out)
+
+print vout_min
+print vout_max
+.endc
+
+.end

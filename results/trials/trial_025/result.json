@@ -1,0 +1,10 @@
+{
+    "trial_number": 25,
+    "width_um": 0.5135872109879921,
+    "tPLH_ns": 33.65242,
+    "tPHL_ns": 38.593779999999995,
+    "worst_delay_ns": 38.593779999999995,
+    "candidate_gds": "/mnt/d/Si Vision Project/comparator task/comparator_optimization/results/trials/trial_025/layout/candidate.gds",
+    "extracted_netlist": "/mnt/d/Si Vision Project/comparator task/comparator_optimization/results/trials/trial_025/extraction/comparator.spice",
+    "ngspice_log": "/mnt/d/Si Vision Project/comparator task/comparator_optimization/results/trials/trial_025/simulation/ngspice.log"
+}

@@ -1,0 +1,62 @@
+
+Magic 8.3 revision 715 - Compiled on Tue Dec 15 23:13:03 EET 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=10240]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.588-179-gf546ec8
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "sky130_fd_pr__pfet_g5v0d10v5_HHVYFP".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_CPGY2R".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_75WSHY".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_CD2923".
+Reading "comparator".
+Reading "(UNNAMED)$4".
+Reading "(UNNAMED)".
+Warning:  cell (UNNAMED) already existed before reading GDS!
+Reading "(UNNAMED)$2".
+Reading "(UNNAMED)$3".
+===== FLATTENED LAYOUT RC EXTRACTION =====
+Extracting comparator into comparator.ext:
+Processing comparator
+comparator: 16 warnings
+Processing cell comparator for resistance extraction.
+Extracting VBN
+Extracting VBP
+Extracting VDD
+Extracting VINM
+Extracting VINP
+Extracting VOUT
+Extracting VSS
+Extracting a_1010_1134#
+Extracting a_1010_n3055#
+Extracting a_1410_1231#
+Extracting a_1410_n3029#
+Extracting a_4158_65#
+Extracting a_4158_n1867#
+Extracting a_4158_n3029#
+Extracting a_7740_n1867#
+Extracting a_952_65#
+Extracting a_952_n1867#
+Total Nets: 17
+Nets extracted: 17 (1.000000)
+Nets output: 17 (1.000000)
+===== RC EXTRACTION COMPLETED =====
+exttospice finished.
+===== SPICE NETLIST GENERATION COMPLETED =====
+
+Total of 16 warnings.
