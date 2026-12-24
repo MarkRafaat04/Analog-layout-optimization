@@ -1,0 +1,8 @@
+{
+    "optuna_trial": 26,
+    "pipeline_trial": 29,
+    "best_width_um": 0.5007662662533829,
+    "best_worst_delay_ns": 38.59377,
+    "tPLH_ns": 33.65241,
+    "tPHL_ns": 38.59377
+}

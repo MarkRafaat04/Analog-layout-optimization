@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+import shutil
 
 import optuna
 
@@ -21,7 +22,44 @@ MAX_WIDTH_UM = 1.5
 FIRST_PIPELINE_TRIAL = 3
 EVALUATION_TIMEOUT = 3600
 
+def save_best_solution(study):
+    best_trial = study.best_trial
 
+    pipeline_trial_number = (
+        best_trial.number + FIRST_PIPELINE_TRIAL
+    )
+
+    trial_dir = (
+        PROJECT_DIR / "results" / "trials"
+        / f"trial_{pipeline_trial_number:03d}"
+    )
+
+    candidate_gds = trial_dir / "layout" / "candidate.gds"
+
+    best_dir = PROJECT_DIR / "results" / "best_solution"
+    best_dir.mkdir(parents=True, exist_ok=True)
+
+    shutil.copy2(
+        candidate_gds,
+        best_dir / "best_candidate.gds"
+    )
+
+    result = {
+        "optuna_trial": best_trial.number,
+        "pipeline_trial": pipeline_trial_number,
+        "best_width_um": best_trial.params["width_um"],
+        "best_worst_delay_ns": best_trial.value,
+        "tPLH_ns": best_trial.user_attrs.get("tPLH_ns"),
+        "tPHL_ns": best_trial.user_attrs.get("tPHL_ns"),
+    }
+
+    (best_dir / "best_result.json").write_text(
+        json.dumps(result, indent=4)
+    )
+
+    print(f"Best width: {result['best_width_um']:.6f} um")
+    print(f"Best delay: {result['best_worst_delay_ns']:.6f} ns")
+    print(f"Best GDS: {best_dir / 'best_candidate.gds'}")
 def windows_to_wsl_path(path):
     result = subprocess.run(
         [
@@ -160,6 +198,16 @@ def main():
         objective,
         n_trials=n_trials,
     )
+    save_best_solution(study)
+    # print("\n========== OPTIMIZATION RESULTS ==========")
+
+    # best_trial = study.best_trial
+
+    # print(f"Best trial number: {best_trial.number}")
+    # print(f"Best width: {best_trial.params['width_um']:.6f} um")
+    # print(f"Best worst-case delay: {best_trial.value:.6f} ns")
+
+    # print("==========================================")
 
     print("\n========== BEST RESULT ==========")
 
